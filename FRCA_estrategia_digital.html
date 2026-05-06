@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FR&CA — Estratégia Digital 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,300;1,400&family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:       #1B3E8C;
+  --navy-dark:  #0E2455;
+  --navy-mid:   #2B4FA0;
+  --gold:       #AD8200;
+  --gold-mid:   #C49A1A;
+  --gold-light: #D4A820;
+  --gold-pale:  #F8F2DC;
+  --black:      #141414;
+  --charcoal:   #2A2A2A;
+  --gray-dark:  #3D3D3D;
+  --gray:       #656565;
+  --gray-mid:   #A0A0A0;
+  --gray-light: #F3F5FB;
+  --gray-border:#E4E8F2;
+  --white:      #FFFFFF;
+  --r:          10px;
+  --r-lg:       16px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family:'Nunito Sans','Segoe UI',sans-serif; color:var(--black); background:var(--white); line-height:1.65; font-size:16px; -webkit-font-smoothing:antialiased; }
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  background:rgba(14,36,85,0.97); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  height:58px; display:flex; align-items:center; justify-content:space-between;
+  padding:0 56px; border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.nav-brand { display:flex; align-items:center; gap:12px; }
+.nav-brand-text { font-family:'Nunito',sans-serif; font-weight:800; font-size:13px; letter-spacing:0.04em; color:var(--white); line-height:1.2; }
+.nav-brand-text span { color:var(--gold-mid); font-weight:400; display:block; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; margin-top:1px; }
+nav ul { display:flex; gap:24px; list-style:none; }
+nav ul a { color:rgba(255,255,255,0.55); text-decoration:none; font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; transition:color 0.2s; }
+nav ul a:hover { color:var(--gold-light); }
+
+/* ── SECTIONS ── */
+section { padding:130px 80px 96px; min-height:100vh; display:flex; flex-direction:column; justify-content:center; }
+
+.s-label { font-size:10px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); margin-bottom:18px; display:flex; align-items:center; gap:10px; }
+.s-label::before { content:''; display:block; width:22px; height:2px; background:var(--gold); border-radius:1px; }
+.s-title { font-family:'Nunito',sans-serif; font-weight:900; font-size:clamp(30px,3.8vw,50px); line-height:1.05; color:var(--navy-dark); margin-bottom:14px; }
+.s-title em { font-style:normal; color:var(--gold); }
+.s-desc { font-size:16px; color:var(--gray); max-width:660px; margin-bottom:56px; line-height:1.75; }
+.s-desc strong { color:var(--gray-dark); font-weight:700; }
+.dark .s-label { color:var(--gold-light); }
+.dark .s-label::before { background:var(--gold-light); }
+.dark .s-title { color:var(--white); }
+.dark .s-desc { color:rgba(255,255,255,0.55); }
+
+/* ── CAPA ── */
+#capa {
+  background:var(--navy-dark);
+  background-image:radial-gradient(ellipse 70% 80% at 90% 40%,rgba(43,79,160,0.45) 0%,transparent 70%),radial-gradient(ellipse 50% 50% at 15% 85%,rgba(173,130,0,0.12) 0%,transparent 60%);
+  color:var(--white); justify-content:flex-end; padding-bottom:88px;
+  position:relative; overflow:hidden; min-height:100vh;
+}
+.capa-rule { position:absolute; top:0; left:0; right:0; bottom:0; pointer-events:none; overflow:hidden; }
+.capa-rule::before { content:''; position:absolute; top:-60px; right:22%; width:1px; height:130%; background:linear-gradient(180deg,transparent,rgba(173,130,0,0.3) 40%,rgba(173,130,0,0.1) 80%,transparent); transform:rotate(12deg); }
+.capa-rule::after { content:''; position:absolute; top:-60px; right:24%; width:1px; height:130%; background:linear-gradient(180deg,transparent,rgba(173,130,0,0.12) 40%,transparent 80%); transform:rotate(12deg); }
+.capa-watermark { position:absolute; right:-60px; top:50%; transform:translateY(-50%); opacity:0.04; pointer-events:none; }
+.capa-badge { font-size:10px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold-light); margin-bottom:48px; display:flex; align-items:center; gap:12px; }
+.capa-badge::before { content:''; display:block; width:36px; height:1px; background:var(--gold-light); }
+.capa-logo-wrap { margin-bottom:40px; display:flex; align-items:center; gap:28px; }
+.capa-logo-names { border-left:1px solid rgba(255,255,255,0.15); padding-left:28px; }
+.capa-naming { font-family:'Nunito',sans-serif; font-weight:900; font-size:clamp(28px,3.5vw,44px); color:var(--white); line-height:1.05; letter-spacing:-0.01em; }
+.capa-sub { font-family:'Nunito',sans-serif; font-weight:400; font-size:clamp(18px,2.2vw,28px); color:var(--gold-mid); line-height:1.1; letter-spacing:0.01em; margin-top:4px; }
+.capa-divider { width:56px; height:2px; background:linear-gradient(90deg,var(--gold),transparent); margin-bottom:36px; border-radius:1px; }
+.capa-headline { font-family:'Nunito',sans-serif; font-weight:300; font-size:clamp(16px,2vw,22px); color:rgba(255,255,255,0.82); max-width:520px; line-height:1.55; margin-bottom:60px; }
+.capa-headline strong { font-weight:700; color:var(--white); }
+.capa-meta { display:flex; gap:48px; }
+.capa-meta-item label { display:block; font-size:9px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.3); margin-bottom:5px; }
+.capa-meta-item p { font-size:13px; font-weight:600; color:rgba(255,255,255,0.75); }
+.capa-femo { position:absolute; bottom:40px; right:80px; font-size:11px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.2); }
+.capa-femo span { color:rgba(196,154,26,0.6); }
+.scroll-cue { position:absolute; left:80px; bottom:44px; display:flex; align-items:center; gap:10px; font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.2); }
+.scroll-cue::after { content:''; display:block; width:1px; height:36px; background:rgba(255,255,255,0.12); }
+
+/* ── POSICIONAMENTO ── */
+#posicionamento { background:var(--white); }
+.pos-statement { max-width:900px; background:var(--navy-dark); border-radius:var(--r-lg); padding:52px 56px; margin-bottom:36px; position:relative; overflow:hidden; }
+.pos-statement::before { content:'"'; position:absolute; right:40px; top:-20px; font-family:'Nunito',sans-serif; font-size:200px; font-weight:900; color:rgba(255,255,255,0.04); line-height:1; pointer-events:none; }
+.pos-statement::after { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(180deg,var(--gold),var(--gold-mid)); }
+.pos-quote { font-family:'Nunito',sans-serif; font-weight:800; font-size:clamp(20px,2.5vw,30px); color:var(--white); line-height:1.3; margin-bottom:20px; letter-spacing:-0.01em; }
+.pos-quote em { font-style:italic; color:var(--gold-light); }
+.pos-body { font-size:15px; color:rgba(255,255,255,0.62); line-height:1.75; max-width:680px; }
+.pos-body strong { color:rgba(255,255,255,0.85); font-weight:700; }
+.diferenciais { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; max-width:900px; }
+.dif-card { background:var(--gray-light); border-radius:var(--r); padding:28px 24px; border-top:3px solid var(--navy); }
+.dif-num { font-family:'Nunito',sans-serif; font-size:48px; font-weight:900; color:var(--navy); opacity:0.08; line-height:1; margin-bottom:6px; }
+.dif-card h4 { font-family:'Nunito',sans-serif; font-weight:800; font-size:14px; color:var(--navy-dark); margin-bottom:8px; }
+.dif-card p { font-size:13px; color:var(--gray); line-height:1.65; }
+
+/* ── ARQUÉTIPO ── */
+#arquetipo { background:var(--navy-dark); min-height:auto; }
+.arq-layout { display:grid; grid-template-columns:1fr 1.8fr; gap:64px; max-width:1020px; align-items:start; }
+.arq-icon-wrap { width:100px; height:100px; background:rgba(255,255,255,0.05); border:1px solid rgba(173,130,0,0.25); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:32px; }
+.arq-attrs { display:flex; flex-direction:column; gap:12px; }
+.arq-attr { display:flex; align-items:flex-start; gap:14px; padding:14px 16px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07); border-radius:8px; }
+.arq-attr-left { min-width:100px; }
+.arq-attr-left .is { font-size:12px; font-weight:700; color:rgba(255,255,255,0.85); letter-spacing:0.04em; }
+.arq-attr-left .not { font-size:11px; color:rgba(255,255,255,0.3); text-decoration:line-through; text-decoration-color:rgba(173,130,0,0.5); letter-spacing:0.02em; }
+.arq-attr-divider { width:1px; height:36px; background:rgba(255,255,255,0.08); flex-shrink:0; margin-top:2px; }
+.arq-attr p { font-size:12px; color:rgba(255,255,255,0.45); line-height:1.6; }
+.arq-voice-block { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:var(--r-lg); padding:36px; margin-bottom:24px; }
+.arq-voice-block h4 { font-family:'Nunito',sans-serif; font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:0.15em; color:var(--gold-light); margin-bottom:20px; }
+.voice-row { display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid rgba(255,255,255,0.06); padding:12px 0; }
+.voice-row:last-child { border-bottom:none; }
+.voice-is { font-size:13px; font-weight:700; color:var(--white); }
+.voice-not { font-size:13px; color:rgba(255,255,255,0.3); }
+.voice-not::before { content:'✗ '; color:rgba(173,130,0,0.4); font-size:11px; }
+.voice-is::before { content:'✓ '; color:var(--gold-light); font-size:11px; }
+.arq-essencia { background:linear-gradient(135deg,rgba(173,130,0,0.12),rgba(173,130,0,0.06)); border:1px solid rgba(173,130,0,0.2); border-radius:var(--r); padding:24px 28px; }
+.arq-essencia label { font-size:10px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold-mid); display:block; margin-bottom:10px; }
+.arq-essencia p { font-family:'Nunito',sans-serif; font-weight:600; font-size:15px; color:rgba(255,255,255,0.82); line-height:1.6; font-style:italic; }
+
+/* ── PERSONAS ── */
+#personas { background:var(--gray-light); }
+.personas-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; max-width:1060px; }
+.persona-card { background:var(--white); border-radius:var(--r-lg); overflow:hidden; box-shadow:0 6px 28px rgba(14,36,85,0.07); display:flex; flex-direction:column; }
+.persona-header { padding:32px 28px 24px; position:relative; overflow:hidden; }
+.persona-1 .persona-header { background:var(--navy-dark); }
+.persona-2 .persona-header { background:var(--gold); }
+.persona-3 .persona-header { background:var(--charcoal); }
+.persona-num { font-family:'Nunito',sans-serif; font-weight:900; font-size:72px; color:rgba(255,255,255,0.08); line-height:1; position:absolute; right:16px; top:8px; pointer-events:none; }
+.persona-tag { font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:12px; display:block; }
+.persona-name { font-family:'Nunito',sans-serif; font-weight:900; font-size:24px; color:var(--white); line-height:1; margin-bottom:4px; }
+.persona-role { font-size:13px; font-weight:600; color:rgba(255,255,255,0.65); line-height:1.4; }
+.persona-body { padding:28px; flex:1; display:flex; flex-direction:column; gap:18px; }
+.persona-block h5 { font-size:10px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--gray-mid); margin-bottom:6px; }
+.persona-block p { font-size:13px; color:var(--gray-dark); line-height:1.65; }
+.persona-block p strong { color:var(--black); font-weight:700; }
+.persona-channels { margin-top:auto; padding-top:18px; border-top:1px solid var(--gray-border); display:flex; gap:6px; flex-wrap:wrap; }
+.p-ch-tag { font-size:10px; font-weight:700; padding:3px 10px; border-radius:20px; letter-spacing:0.05em; text-transform:uppercase; }
+.persona-1 .p-ch-tag { background:#EEF2FF; color:var(--navy); }
+.persona-2 .p-ch-tag { background:#FFF8E6; color:#8A5F00; }
+.persona-3 .p-ch-tag { background:#F0F0F0; color:var(--charcoal); }
+
+/* ── CANAIS ── */
+#canais { background:var(--white); }
+.canais-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; max-width:920px; }
+.canal-card { border-radius:var(--r-lg); padding:44px 40px; position:relative; overflow:hidden; }
+.canal-card.instagram { background:var(--navy-dark); }
+.canal-card.gmn { background:var(--gray-light); border:1px solid var(--gray-border); }
+.canal-stripe { position:absolute; top:0; left:0; right:0; height:3px; }
+.instagram .canal-stripe { background:linear-gradient(90deg,#833AB4,#E1306C,#FCAF45); }
+.gmn .canal-stripe { background:linear-gradient(90deg,#4285F4,#34A853,#FBBC05,#EA4335); }
+.canal-icon { font-size:28px; margin-bottom:18px; display:block; }
+.canal-card h3 { font-family:'Nunito',sans-serif; font-weight:800; font-size:20px; margin-bottom:6px; }
+.instagram h3 { color:var(--white); }
+.gmn h3 { color:var(--navy-dark); }
+.canal-freq { font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:16px; }
+.instagram .canal-freq { color:var(--gold-mid); }
+.gmn .canal-freq { color:var(--navy-mid); }
+.canal-card p { font-size:14px; line-height:1.72; }
+.instagram p { color:rgba(255,255,255,0.6); }
+.gmn p { color:var(--gray); }
+.canal-chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:22px; }
+.chip { padding:4px 12px; border-radius:20px; font-size:11px; font-weight:700; letter-spacing:0.04em; }
+.instagram .chip { background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.65); }
+.gmn .chip { background:var(--white); color:var(--navy); border:1px solid var(--gray-border); }
+
+/* ── INSTAGRAM OVERVIEW ── */
+#instagram-overview { background:var(--gray-light); }
+.ov-layout { display:grid; grid-template-columns:1fr 1.4fr; gap:56px; max-width:980px; align-items:start; }
+.ov-stat { background:var(--navy-dark); border-radius:var(--r-lg); padding:40px 36px; text-align:center; margin-bottom:20px; }
+.ov-stat .big-n { font-family:'Nunito',sans-serif; font-size:80px; font-weight:900; color:var(--gold-mid); line-height:1; margin-bottom:8px; }
+.ov-stat p { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:rgba(255,255,255,0.5); }
+.ov-info { background:var(--white); border-radius:var(--r); padding:22px 24px; margin-bottom:12px; }
+.ov-info h5 { font-family:'Nunito',sans-serif; font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:var(--navy); margin-bottom:6px; }
+.ov-info p { font-size:13px; color:var(--gray-dark); line-height:1.65; }
+.ov-right h3 { font-family:'Nunito',sans-serif; font-weight:800; font-size:17px; color:var(--navy-dark); margin-bottom:20px; }
+.rot-table { width:100%; border-collapse:collapse; border-radius:var(--r); overflow:hidden; box-shadow:0 2px 16px rgba(14,36,85,0.06); margin-bottom:28px; }
+.rot-table th { background:var(--navy-dark); color:var(--white); font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; padding:12px 16px; text-align:left; }
+.rot-table td { padding:13px 16px; font-size:13px; border-bottom:1px solid var(--gray-border); color:var(--gray-dark); }
+.rot-table tr:last-child td { border-bottom:none; }
+.rot-table tr:nth-child(even) td { background:var(--gray-light); }
+.rot-table td:first-child { font-family:'Nunito',sans-serif; font-weight:800; font-size:12px; color:var(--navy); }
+.badge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; }
+.b-edu { background:#E8F0FE; color:#1B3E8C; }
+.b-pat { background:#FFF7E0; color:#8A5F00; }
+.b-inst { background:#E6F4EA; color:#1B5E35; }
+.b-merc { background:#FDE8E8; color:#8A1515; }
+.fmt-note { background:var(--gold-pale); border-left:3px solid var(--gold); border-radius:var(--r); padding:18px 20px; }
+.fmt-note p { font-size:13px; color:var(--gray-dark); line-height:1.7; }
+.fmt-note strong { color:var(--black); font-weight:700; }
+
+/* ── LINHAS EDITORIAIS ── */
+#linhas { background:var(--white); }
+.linhas-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:1060px; }
+.linha-card { background:var(--white); border-radius:var(--r-lg); overflow:hidden; box-shadow:0 4px 24px rgba(14,36,85,0.07); }
+.linha-head { padding:28px 30px; display:flex; align-items:flex-start; gap:18px; }
+.l1 .linha-head { background:var(--navy-dark); }
+.l2 .linha-head { background:var(--gold); }
+.l3 .linha-head { background:var(--navy-mid); }
+.l4 .linha-head { background:var(--charcoal); }
+.ln { font-family:'Nunito',sans-serif; font-size:44px; font-weight:900; color:rgba(255,255,255,0.12); line-height:1; min-width:44px; }
+.linha-head-text h3 { font-family:'Nunito',sans-serif; font-weight:800; font-size:16px; color:var(--white); margin-bottom:5px; }
+.linha-head-text p { font-size:12px; color:rgba(255,255,255,0.62); line-height:1.55; }
+.linha-body { padding:26px 30px; }
+.temas { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.temas li { display:flex; align-items:flex-start; gap:10px; font-size:13.5px; color:var(--gray-dark); line-height:1.55; }
+.temas li::before { content:''; display:block; width:6px; height:6px; border-radius:50%; margin-top:7px; flex-shrink:0; }
+.l1 .temas li::before { background:var(--navy); }
+.l2 .temas li::before { background:var(--gold); }
+.l3 .temas li::before { background:var(--navy-mid); }
+.l4 .temas li::before { background:var(--charcoal); }
+.temas li strong { color:var(--black); font-weight:700; }
+.linha-fmts { margin-top:20px; padding-top:16px; border-top:1px solid var(--gray-border); display:flex; gap:7px; flex-wrap:wrap; }
+.fmt { font-size:10px; font-weight:700; padding:4px 10px; border-radius:4px; background:var(--gray-light); color:var(--gray); letter-spacing:0.07em; text-transform:uppercase; }
+
+
+/* ── GOOGLE MEU NEGÓCIO ── */
+#gmn { background:var(--navy-dark); min-height:100vh; }
+.gmn-layout { display:grid; grid-template-columns:1fr 1.6fr; gap:52px; max-width:1020px; align-items:start; }
+.kw-block h3 { font-family:'Nunito',sans-serif; font-weight:800; font-size:16px; color:var(--white); margin-bottom:18px; }
+.kw-list { display:flex; flex-direction:column; gap:8px; }
+.kw-item { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.09); border-radius:8px; padding:12px 16px; font-size:13px; color:rgba(255,255,255,0.8); display:flex; align-items:center; gap:10px; line-height:1.4; }
+.kw-item::before { content:''; width:5px; height:5px; border-radius:50%; background:var(--gold-light); flex-shrink:0; }
+.kw-item strong { color:var(--white); font-weight:700; }
+.kw-tip { margin-top:24px; background:rgba(173,130,0,0.1); border:1px solid rgba(173,130,0,0.18); border-radius:var(--r); padding:20px; }
+.kw-tip p { font-size:12px; color:rgba(255,255,255,0.55); line-height:1.72; }
+.kw-tip strong { color:var(--gold-light); display:block; margin-bottom:6px; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; }
+.gmn-posts-block h3 { font-family:'Nunito',sans-serif; font-weight:800; font-size:16px; color:var(--white); margin-bottom:18px; }
+.gmn-post-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.gp-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.09); border-radius:var(--r); padding:22px; position:relative; overflow:hidden; }
+.gp-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; }
+.gp-card:nth-child(1)::before { background:linear-gradient(90deg,#4285F4,#34A853); }
+.gp-card:nth-child(2)::before { background:linear-gradient(90deg,#FBBC05,#EA4335); }
+.gp-card:nth-child(3)::before { background:linear-gradient(90deg,var(--gold),var(--gold-mid)); }
+.gp-card:nth-child(4)::before { background:linear-gradient(90deg,#1B3E8C,#2B4FA0); }
+.gp-type { font-size:10px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold-light); margin-bottom:10px; }
+.gp-card h4 { font-family:'Nunito',sans-serif; font-weight:700; font-size:14px; color:var(--white); margin-bottom:12px; line-height:1.3; }
+.gp-temas { list-style:none; display:flex; flex-direction:column; gap:6px; }
+.gp-temas li { font-size:12px; color:rgba(255,255,255,0.52); line-height:1.55; display:flex; gap:8px; align-items:flex-start; }
+.gp-temas li::before { content:'→'; color:var(--gold-light); font-size:10px; flex-shrink:0; margin-top:2px; }
+
+/* ── CALENDÁRIO ── */
+#calendario { background:var(--gray-light); }
+.cal-wrap { max-width:1020px; }
+.cal-head { background:var(--navy-dark); border-radius:var(--r-lg) var(--r-lg) 0 0; padding:22px 32px; display:flex; align-items:center; justify-content:space-between; }
+.cal-head h3 { font-family:'Nunito',sans-serif; font-weight:800; font-size:16px; color:var(--white); }
+.cal-head span { font-size:12px; color:rgba(255,255,255,0.4); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; }
+.cal-table { width:100%; border-collapse:collapse; box-shadow:0 6px 28px rgba(14,36,85,0.09); background:var(--white); border-radius:0 0 var(--r-lg) var(--r-lg); overflow:hidden; }
+.cal-table th { background:#EEF2FF; font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--navy); padding:13px 20px; text-align:left; }
+.cal-table td { padding:15px 20px; font-size:13px; color:var(--gray-dark); border-bottom:1px solid var(--gray-border); vertical-align:top; line-height:1.55; }
+.cal-table tr:last-child td { border-bottom:none; }
+.cal-table td:first-child { font-family:'Nunito',sans-serif; font-weight:800; font-size:12px; color:var(--navy); text-transform:uppercase; white-space:nowrap; letter-spacing:0.05em; }
+.cal-table td:nth-child(2) { font-weight:600; color:var(--black); }
+.c-badge { display:inline-block; padding:2px 8px; border-radius:4px; font-size:10px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:4px; }
+.c-ig { background:#FCE4EC; color:#B5174A; }
+.c-gmn { background:#E3F2FD; color:#1255A0; }
+.c-note { font-size:11px; color:var(--gray-mid); }
+
+/* ── MÉTRICAS ── */
+#metricas { background:var(--white); }
+.met-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; max-width:900px; margin-bottom:36px; }
+.met-card { background:var(--gray-light); border-radius:var(--r); padding:28px 24px; text-align:center; position:relative; overflow:hidden; }
+.met-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; }
+.met-card:nth-child(-n+3)::before { background:var(--navy); }
+.met-card:nth-last-child(-n+3)::before { background:var(--gold); }
+.met-canal { font-size:10px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+.met-n { font-family:'Nunito',sans-serif; font-size:36px; font-weight:900; color:var(--navy-dark); line-height:1; display:block; margin-bottom:6px; }
+.met-card h4 { font-family:'Nunito',sans-serif; font-weight:700; font-size:14px; color:var(--navy-dark); margin-bottom:8px; line-height:1.3; }
+.met-card p { font-size:12px; color:var(--gray); line-height:1.6; }
+.met-note { max-width:700px; background:var(--gray-light); border-radius:var(--r); padding:24px 28px; border-left:3px solid var(--navy); }
+.met-note p { font-size:13px; color:var(--gray-dark); line-height:1.75; }
+.met-note strong { color:var(--black); font-weight:700; }
+
+/* ── PRÓXIMOS PASSOS ── */
+#proximos { background:var(--navy-dark); }
+.passos { max-width:820px; display:flex; flex-direction:column; }
+.passo { display:flex; gap:28px; padding:30px 0; border-bottom:1px solid rgba(255,255,255,0.07); align-items:flex-start; }
+.passo:last-child { border-bottom:none; }
+.p-num { font-family:'Nunito',sans-serif; font-weight:900; font-size:40px; color:var(--gold); opacity:0.35; line-height:1; min-width:52px; text-align:right; flex-shrink:0; }
+.p-body h4 { font-family:'Nunito',sans-serif; font-weight:800; font-size:16px; color:var(--white); margin-bottom:6px; }
+.p-body p { font-size:14px; color:rgba(255,255,255,0.52); line-height:1.7; max-width:580px; }
+.p-prazo { display:inline-block; margin-top:10px; font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold-mid); padding:3px 10px; background:rgba(196,154,26,0.1); border-radius:4px; }
+
+/* ── FOOTER ── */
+footer { background:#080E20; padding:48px 80px; display:flex; align-items:center; justify-content:space-between; border-top:1px solid rgba(255,255,255,0.04); }
+.f-brand { font-family:'Nunito',sans-serif; font-weight:900; font-size:14px; color:rgba(255,255,255,0.35); letter-spacing:0.05em; }
+.f-brand span { color:rgba(173,130,0,0.6); }
+.f-sub { font-size:11px; color:rgba(255,255,255,0.18); margin-top:4px; letter-spacing:0.08em; text-transform:uppercase; }
+.f-right { text-align:right; }
+.f-right p { font-size:12px; color:rgba(255,255,255,0.22); line-height:1.7; }
+.f-right strong { color:rgba(255,255,255,0.35); font-weight:700; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  section{padding:100px 32px 64px;}
+  nav{padding:0 24px;}
+  nav ul{display:none;}
+  .arq-layout,.personas-grid,.canais-grid,.ov-layout,.linhas-grid,
+  .gmn-layout,.gmn-post-grid,.met-grid,.diferenciais,.gp-wrap{grid-template-columns:1fr;}
+  .capa-logo-wrap{flex-direction:column;align-items:flex-start;}
+  .capa-logo-names{border-left:none;padding-left:0;border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;}
+  footer{flex-direction:column;gap:24px;}
+  .f-right{text-align:left;}
+  .capa-femo{position:static;margin-top:32px;}
+}
+
+/* ── PRINT / PDF — A4 RETRATO ── */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body { height: auto; }
+
+  /* Ocultar elementos de navegação e UI */
+  nav         { display: none !important; }
+  .scroll-cue { display: none !important; }
+  footer      { display: none !important; }
+
+  /* ── Regra base: cada seção inicia em nova página, flui naturalmente ── */
+  section {
+    break-before: page;
+    height: auto !important;
+    min-height: unset !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 36px 52px 44px;
+    display: block !important;
+  }
+
+  /* Capa: plena (usa flex-end para posicionar o conteúdo na base) */
+  #capa {
+    break-before: auto;
+    min-height: 100vh !important;
+    display: flex !important;
+    padding: 0 52px 60px;
+  }
+  .capa-logo-wrap   { flex-direction: row !important; align-items: center !important; }
+  .capa-logo-names  { border-left: 1px solid rgba(255,255,255,0.15) !important; padding-left: 28px !important; border-top: none !important; padding-top: 0 !important; }
+  .capa-watermark   { display: none; }
+
+  /* ── Grids: 2 colunas onde o conteúdo cabe em retrato ── */
+  .arq-layout       { grid-template-columns: 1fr 1.6fr !important; }
+  .personas-grid    { grid-template-columns: 1fr 1fr !important; }
+  .canais-grid      { grid-template-columns: 1fr 1fr !important; }
+  .ov-layout        { grid-template-columns: 1fr 1.3fr !important; }
+  .linhas-grid      { grid-template-columns: 1fr 1fr !important; }
+  .gmn-layout       { grid-template-columns: 1fr 1.4fr !important; }
+  .gmn-post-grid    { grid-template-columns: 1fr 1fr !important; }
+  .met-grid         { grid-template-columns: repeat(3,1fr) !important; }
+  .diferenciais     { grid-template-columns: repeat(3,1fr) !important; }
+
+  /* ── Impedir que cards individuais sejam cortados no meio da página ── */
+  .persona-card, .dif-card, .linha-card, .met-card,
+  .canal-card, .gp-card, .arq-attr, .passo,
+  .pos-statement, .ov-stat, .ov-info, .arq-voice-block,
+  .arq-essencia, .fmt-note, .met-note, .kw-tip,
+  thead, tr { break-inside: avoid; }
+
+  /* ── Ajustes de escala tipográfica para retrato ── */
+  .s-title   { font-size: 28px !important; line-height: 1.1 !important; margin-bottom: 10px !important; }
+  .s-desc    { font-size: 13px !important; margin-bottom: 24px !important; line-height: 1.6 !important; }
+  .pos-quote { font-size: 20px !important; }
+  .capa-naming { font-size: 30px !important; }
+  .capa-sub    { font-size: 19px !important; }
+  .capa-headline { font-size: 16px !important; }
+
+  /* ── Ajustes de padding interno (compactar para caber em A4) ── */
+  .pos-statement  { padding: 32px 36px !important; margin-bottom: 20px !important; }
+  .arq-voice-block{ padding: 24px !important; }
+  .arq-essencia   { padding: 18px 22px !important; }
+  .persona-body   { padding: 20px !important; gap: 12px !important; }
+  .persona-header { padding: 22px 20px 18px !important; }
+  .linha-body     { padding: 18px 22px !important; }
+  .linha-head     { padding: 20px 22px !important; }
+  .canal-card     { padding: 28px 28px !important; }
+  .kw-item        { padding: 9px 12px !important; }
+  .met-card       { padding: 20px 16px !important; }
+  .passo          { padding: 20px 0 !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <svg width="28" height="28" viewBox="0 0 200 200" fill="none">
+      <ellipse cx="100" cy="100" rx="84" ry="27" stroke="white" stroke-width="15" fill="none" opacity="0.4"/>
+      <ellipse cx="100" cy="100" rx="84" ry="27" stroke="white" stroke-width="15" fill="none" opacity="0.7" transform="rotate(-54 100 100)"/>
+      <ellipse cx="100" cy="100" rx="84" ry="27" stroke="white" stroke-width="15" fill="none" transform="rotate(54 100 100)"/>
+    </svg>
+    <div class="nav-brand-text">FR&amp;CA <span>Estratégia Digital 2026</span></div>
+  </div>
+  <ul>
+    <li><a href="#posicionamento">Posicionamento</a></li>
+    <li><a href="#arquetipo">Arquétipo</a></li>
+    <li><a href="#personas">Personas</a></li>
+    <li><a href="#linhas">Linhas</a></li>
+
+    <li><a href="#gmn">Google</a></li>
+    <li><a href="#calendario">Calendário</a></li>
+    <li><a href="#proximos">Próximos Passos</a></li>
+  </ul>
+</nav>
+
+<!-- CAPA -->
+<section id="capa">
+  <div class="capa-rule"></div>
+  <div class="capa-watermark">
+    <svg width="560" height="560" viewBox="0 0 200 200" fill="none">
+      <ellipse cx="100" cy="100" rx="84" ry="27" stroke="white" stroke-width="12" fill="none"/>
+      <ellipse cx="100" cy="100" rx="84" ry="27" stroke="white" stroke-width="12" fill="none" transform="rotate(-54 100 100)"/>
+      <ellipse cx="100" cy="100" rx="84" ry="27" stroke="white" stroke-width="12" fill="none" transform="rotate(54 100 100)"/>
+    </svg>
+  </div>
+  <div class="capa-badge">Estratégia de Marca &amp; Presença Digital</div>
+  <div class="capa-logo-wrap">
+    <svg width="100" height="100" viewBox="0 0 200 200" fill="none">
+      <ellipse cx="100" cy="100" rx="84" ry="27" stroke="white" stroke-width="14" fill="none" opacity="0.5"/>
+      <ellipse cx="100" cy="100" rx="84" ry="27" stroke="white" stroke-width="14" fill="none" opacity="0.82" transform="rotate(-54 100 100)"/>
+      <ellipse cx="100" cy="100" rx="84" ry="27" stroke="white" stroke-width="14" fill="none" transform="rotate(54 100 100)"/>
+    </svg>
+    <div class="capa-logo-names">
+      <div class="capa-naming">Fernandes, Rinhel &amp;</div>
+      <div class="capa-sub">Consultores Associados</div>
+    </div>
+  </div>
+  <div class="capa-divider"></div>
+  <p class="capa-headline">Estratégia focada de presença digital para<br><strong>posicionamento institucional premium</strong> —<br>Instagram e Google Meu Negócio.</p>
+  <div class="capa-meta">
+    <div class="capa-meta-item"><label>Preparado por</label><p>FEMO — Agência</p></div>
+    <div class="capa-meta-item"><label>Data</label><p>Maio 2026</p></div>
+    <div class="capa-meta-item"><label>Escopo</label><p>Instagram + Google Meu Negócio</p></div>
+  </div>
+  <div class="scroll-cue">Role para ver</div>
+  <div class="capa-femo">Desenvolvido por <span>//FEMO</span></div>
+</section>
+
+<!-- POSICIONAMENTO -->
+<section id="posicionamento">
+  <div class="s-label">01 — Posicionamento</div>
+  <h2 class="s-title">A diferença que a comunicação<br><em>precisa tornar visível</em></h2>
+  <p class="s-desc">Antes de publicar qualquer conteúdo, o posicionamento precisa estar cristalino. É ele que guia o tom, os temas e a consistência de cada post.</p>
+  <div class="pos-statement">
+    <div class="pos-quote">"A consultoria que pensa como <em>sócio</em>,<br>não como prestador de serviço."</div>
+    <p class="pos-body">A FR&amp;CA não entrega relatórios — entrega <strong>decisões mais seguras</strong>, patrimônio mais protegido e carga tributária legalmente menor. A comunicação digital deve refletir exatamente isso: <strong>inteligência estratégica, não burocracia operacional</strong>.</p>
+  </div>
+  <div class="diferenciais">
+    <div class="dif-card"><div class="dif-num">25+</div><h4>Anos de mercado tributário</h4><p>Liderança com décadas de experiência comprovada — o ativo de credibilidade mais difícil de fabricar.</p></div>
+    <div class="dif-card"><div class="dif-num">B</div><h4>Atendimento boutique</h4><p>Consultoria com foco em profundidade, não em volume. Cada cliente é tratado como estratégico.</p></div>
+    <div class="dif-card"><div class="dif-num">⚖</div><h4>Parceria jurídica integral</h4><p>Segurança jurídica completa em cada operação, via Duarte Fernandes Sociedade de Advogados.</p></div>
+  </div>
+</section>
+
+<!-- ARQUÉTIPO -->
+<section id="arquetipo" class="dark">
+  <div class="s-label">02 — Arquétipo de Marca</div>
+  <h2 class="s-title dark">O Sábio <em>Parceiro</em></h2>
+  <p class="s-desc">Não o especialista técnico e distante. O conselheiro que senta à mesa do empresário, entende o negócio e faz as perguntas que ninguém mais faz.</p>
+  <div class="arq-layout">
+    <div>
+      <div class="arq-icon-wrap">
+        <svg width="52" height="52" viewBox="0 0 200 200" fill="none">
+          <ellipse cx="100" cy="100" rx="84" ry="27" stroke="#AD8200" stroke-width="14" fill="none" opacity="0.5"/>
+          <ellipse cx="100" cy="100" rx="84" ry="27" stroke="#C49A1A" stroke-width="14" fill="none" opacity="0.82" transform="rotate(-54 100 100)"/>
+          <ellipse cx="100" cy="100" rx="84" ry="27" stroke="#D4A820" stroke-width="14" fill="none" transform="rotate(54 100 100)"/>
+        </svg>
+      </div>
+      <div class="arq-attrs">
+        <div class="arq-attr"><div class="arq-attr-left"><div class="is">Técnico</div><div class="not">Hermético</div></div><div class="arq-attr-divider"></div><p>Domina o tema com profundidade, mas traduz o que importa para o empresário</p></div>
+        <div class="arq-attr"><div class="arq-attr-left"><div class="is">Parceiro</div><div class="not">Fornecedor</div></div><div class="arq-attr-divider"></div><p>Pensa no longo prazo do cliente, não na entrega imediata do serviço</p></div>
+        <div class="arq-attr"><div class="arq-attr-left"><div class="is">Experiente</div><div class="not">Arrogante</div></div><div class="arq-attr-divider"></div><p>25 anos de mercado se comunicam por resultados, não por hierarquia</p></div>
+        <div class="arq-attr"><div class="arq-attr-left"><div class="is">Estratégico</div><div class="not">Só executor</div></div><div class="arq-attr-divider"></div><p>Não apenas resolve — orienta, previne e posiciona o cliente à frente</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="arq-voice-block">
+        <h4>Tom de voz — É vs. Não é</h4>
+        <div class="voice-row"><div class="voice-is">Direto e seguro</div><div class="voice-not">Formal ao ponto do distante</div></div>
+        <div class="voice-row"><div class="voice-is">Técnico traduzido</div><div class="voice-not">Juridiquês ou contabilês</div></div>
+        <div class="voice-row"><div class="voice-is">Consultivo e estratégico</div><div class="voice-not">Vendedor ou alarmista</div></div>
+        <div class="voice-row"><div class="voice-is">Tom de confiança e clareza</div><div class="voice-not">Urgência artificial ou medo</div></div>
+        <div class="voice-row"><div class="voice-is">Pausado, denso, com peso</div><div class="voice-not">Superficial ou acelerado</div></div>
+      </div>
+      <div class="arq-essencia">
+        <label>Assinatura de voz</label>
+        <p>"Menos imposto. Mais patrimônio. Mais segurança.<br>Com respaldo jurídico e 25 anos de experiência."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAS -->
+<section id="personas">
+  <div class="s-label">03 — Personas</div>
+  <h2 class="s-title">Para quem comunicamos</h2>
+  <p class="s-desc">Empresários e empresas com estrutura estabelecida, alta complexidade fiscal e necessidade de governança patrimonial. Cada perfil tem uma dor específica — o conteúdo fala com cada um deles.</p>
+  <div class="personas-grid">
+    <div class="persona-card persona-1">
+      <div class="persona-header"><div class="persona-num">1</div><span class="persona-tag">Empresário Consolidado</span><div class="persona-name">Marcos, 52</div><div class="persona-role">Proprietário · faturamento acima de R$ 5M/ano<br>Setor: indústria ou serviços</div></div>
+      <div class="persona-body">
+        <div class="persona-block"><h5>Perfil</h5><p>Tem contador há mais de 15 anos. A empresa é sólida, mas sente que <strong>paga muito imposto</strong> e nunca teve uma análise tributária independente. Pensa em sucessão mas não tem estrutura para isso.</p></div>
+        <div class="persona-block"><h5>Dor principal</h5><p>Medo de deixar passivo fiscal ou conflito sucessório para os filhos. Insegurança se sua estrutura tributária é realmente eficiente.</p></div>
+        <div class="persona-block"><h5>O que precisa ouvir</h5><p>Que existe uma forma <strong>legal, comprovada e segura</strong> de pagar menos, proteger o que construiu e garantir a continuidade.</p></div>
+        <div class="persona-channels"><span class="p-ch-tag">LinkedIn</span><span class="p-ch-tag">Indicação</span><span class="p-ch-tag">WhatsApp</span></div>
+      </div>
+    </div>
+    <div class="persona-card persona-2">
+      <div class="persona-header"><div class="persona-num">2</div><span class="persona-tag">CEO em Expansão</span><div class="persona-name">Camila, 41</div><div class="persona-role">CEO de empresa em crescimento acelerado<br>Faturamento: R$ 2M – 10M/ano</div></div>
+      <div class="persona-body">
+        <div class="persona-block"><h5>Perfil</h5><p>A empresa cresceu rápido. A estrutura tributária ficou para trás. Precisa de crédito para a próxima fase e está descobrindo que sua organização financeira <strong>não está preparada para isso</strong>.</p></div>
+        <div class="persona-block"><h5>Dor principal</h5><p>Não sabe se está no regime correto. Ouviu falar em recuperação de créditos tributários mas não entende como funciona na prática.</p></div>
+        <div class="persona-block"><h5>O que precisa ouvir</h5><p>Que há <strong>oportunidade escondida dentro do que já pagou</strong> — e que uma consultoria certa pode revelar e estruturar isso.</p></div>
+        <div class="persona-channels"><span class="p-ch-tag">Instagram</span><span class="p-ch-tag">LinkedIn</span><span class="p-ch-tag">Google</span></div>
+      </div>
+    </div>
+    <div class="persona-card persona-3">
+      <div class="persona-header"><div class="persona-num">3</div><span class="persona-tag">Sócio com Patrimônio Familiar</span><div class="persona-name">Roberto, 58</div><div class="persona-role">Empresário ou profissional liberal<br>Patrimônio imobiliário e empresarial relevante</div></div>
+      <div class="persona-body">
+        <div class="persona-block"><h5>Perfil</h5><p>Construiu um patrimônio relevante em décadas. Pensa em sucessão mas não sabe por onde começar. <strong>Desconfia de quem só vende produto</strong> — quer entender de verdade antes de decidir.</p></div>
+        <div class="persona-block"><h5>Dor principal</h5><p>Medo de que o inventário consuma décadas de trabalho. Sem estrutura, sem governança familiar, sem proteção real.</p></div>
+        <div class="persona-block"><h5>O que precisa ouvir</h5><p>Clareza técnica com <strong>linguagem humana</strong>. Prova de que funciona. Parceria jurídica que garante segurança em cada etapa.</p></div>
+        <div class="persona-channels"><span class="p-ch-tag">LinkedIn</span><span class="p-ch-tag">Indicação</span><span class="p-ch-tag">Conteúdo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CANAIS -->
+<section id="canais">
+  <div class="s-label">04 — Canais Selecionados</div>
+  <h2 class="s-title">Presença onde importa.<br><em>Sem dispersão.</em></h2>
+  <p class="s-desc">Dois canais com papéis distintos e complementares. Instagram para construção de marca. Google para capturar quem já está procurando o serviço.</p>
+  <div class="canais-grid">
+    <div class="canal-card instagram"><div class="canal-stripe"></div><span class="canal-icon">📱</span><h3>Instagram</h3><div class="canal-freq">2 posts por semana</div><p>Canal de posicionamento institucional. Objetivo: o empresário-alvo reconhecer a FR&amp;CA como referência antes mesmo de precisar do serviço.</p><div class="canal-chips"><div class="chip">Carrossel educativo</div><div class="chip">Post institucional</div><div class="chip">Reels pontuais</div></div></div>
+    <div class="canal-card gmn"><div class="canal-stripe"></div><span class="canal-icon">🔍</span><h3>Google Meu Negócio</h3><div class="canal-freq">1 post/semana + perfil otimizado</div><p>Canal de conversão e SEO local. Quando um empresário busca "consultoria tributária Florianópolis", a FR&amp;CA precisa aparecer com autoridade suficiente para gerar contato.</p><div class="canal-chips"><div class="chip">SEO local</div><div class="chip">Palavras-chave tributárias</div><div class="chip">Posts informativos</div></div></div>
+  </div>
+</section>
+
+<!-- INSTAGRAM OVERVIEW -->
+<section id="instagram-overview">
+  <div class="s-label">05 — Instagram</div>
+  <h2 class="s-title">Consistência acima<br><em>de volume</em></h2>
+  <p class="s-desc">2 posts semanais, 4 linhas editoriais em rotação. Cada post tem função definida dentro da jornada do empresário-cliente.</p>
+  <div class="ov-layout">
+    <div>
+      <div class="ov-stat"><div class="big-n">2×</div><p>posts por semana</p></div>
+      <div class="ov-info"><h5>Objetivo principal</h5><p>Posicionamento institucional. Ser reconhecido como referência antes de ser procurado.</p></div>
+      <div class="ov-info"><h5>Objetivo secundário</h5><p>Gerar conversas. Cada post deve fazer o empresário pensar: "preciso falar com eles".</p></div>
+      <div class="ov-info"><h5>O que não vamos fazer</h5><p>Conteúdo raso, posts motivacionais, promoção direta. A marca é premium — o conteúdo também.</p></div>
+    </div>
+    <div>
+      <h3 style="font-family:'Nunito',sans-serif;font-weight:800;font-size:17px;color:var(--navy-dark);margin-bottom:20px;">Rotação semanal das linhas</h3>
+      <table class="rot-table">
+        <thead><tr><th>Semana</th><th>Terça</th><th>Quinta</th></tr></thead>
+        <tbody>
+          <tr><td>Semana 1</td><td><span class="badge b-edu">Tributária</span></td><td><span class="badge b-pat">Patrimônio</span></td></tr>
+          <tr><td>Semana 2</td><td><span class="badge b-inst">Institucional</span></td><td><span class="badge b-merc">Mercado</span></td></tr>
+          <tr><td>Semana 3</td><td><span class="badge b-edu">Tributária</span></td><td><span class="badge b-pat">Patrimônio</span></td></tr>
+          <tr><td>Semana 4</td><td><span class="badge b-inst">Institucional</span></td><td><span class="badge b-merc">Mercado</span></td></tr>
+        </tbody>
+      </table>
+      <div class="fmt-note"><p><strong>Formato padrão:</strong> Carrossel (4–7 slides) para Linhas 1 e 2. Post único estático para Linhas 3 e 4. Reels pontuais em momentos de alta relevância — ex: reforma tributária, nova legislação.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LINHAS EDITORIAIS -->
+<section id="linhas">
+  <div class="s-label">06 — Linhas Editoriais</div>
+  <h2 class="s-title">Quatro linhas.<br><em>Uma voz consistente.</em></h2>
+  <p class="s-desc">Cada linha tem uma função e um público específico. Os temas são os briefings — a copy de cada peça é desenvolvida em etapa posterior com aprovação do cliente.</p>
+  <div class="linhas-grid">
+    <div class="linha-card l1">
+      <div class="linha-head"><div class="ln">01</div><div class="linha-head-text"><h3>Inteligência Tributária</h3><p>Educação com autoridade. Mostrar que a empresa provavelmente paga mais do que deveria — e que existe caminho legal para isso mudar.</p></div></div>
+      <div class="linha-body"><ul class="temas">
+        <li><strong>Regimes tributários:</strong> como identificar o mais eficiente para cada fase da empresa</li>
+        <li><strong>Recuperação de créditos:</strong> o que a empresa pagou a mais e pode reaver legalmente</li>
+        <li><strong>Planejamento vs. conformidade:</strong> a diferença estratégica que poucos entendem</li>
+        <li><strong>IRPJ e CSLL:</strong> como o regime impacta o resultado real do negócio</li>
+        <li><strong>PIS/COFINS não-cumulativo:</strong> oportunidade que empresas estruturadas podem usar</li>
+        <li><strong>Revisão fiscal periódica:</strong> por que não é opcional — é estratégico e preventivo</li>
+        <li><strong>Tributação sobre folha:</strong> alternativas legais para otimizar o custo trabalhista</li>
+        <li><strong>Incentivos setoriais e regionais:</strong> o que empresas em SC podem aproveitar</li>
+      </ul><div class="linha-fmts"><div class="fmt">Carrossel</div><div class="fmt">4–7 slides</div><div class="fmt">Toda quinzena</div></div></div>
+    </div>
+    <div class="linha-card l2">
+      <div class="linha-head"><div class="ln">02</div><div class="linha-head-text"><h3>Patrimônio &amp; Proteção</h3><p>Para empresas com estrutura estabelecida que precisam de governança patrimonial. Holding, sucessão e blindagem com linguagem técnica e acessível.</p></div></div>
+      <div class="linha-body"><ul class="temas">
+        <li><strong>Holding familiar:</strong> a estrutura que protege o que levou anos para ser construído</li>
+        <li><strong>Sucessão empresarial:</strong> como planejar a continuidade sem conflito e sem perder o controle</li>
+        <li><strong>ITCMD:</strong> como a holding reduz o imposto na transmissão patrimonial</li>
+        <li><strong>Três sócios sem acordo:</strong> os riscos reais do crescimento sem governança formal</li>
+        <li><strong>Patrimônio imobiliário:</strong> por que manter imóveis fora da estrutura pode ser um erro custoso</li>
+        <li><strong>Valuation:</strong> quando e por que saber quanto a empresa vale — e o que isso muda</li>
+        <li><strong>Conflito familiar vs. negócio:</strong> como a estrutura patrimonial previne desgastes</li>
+        <li><strong>Blindagem patrimonial:</strong> o que de fato protege — sem promessas vazias</li>
+      </ul><div class="linha-fmts"><div class="fmt">Carrossel</div><div class="fmt">4–6 slides</div><div class="fmt">Toda quinzena</div></div></div>
+    </div>
+    <div class="linha-card l3">
+      <div class="linha-head"><div class="ln">03</div><div class="linha-head-text"><h3>Posicionamento Boutique</h3><p>Institucional. Mostrar quem é a FR&amp;CA e o que distingue uma consultoria boutique de qualquer outra alternativa de mercado.</p></div></div>
+      <div class="linha-body"><ul class="temas">
+        <li><strong>O que é consultoria boutique</strong> e o que muda na relação com o cliente</li>
+        <li><strong>25 anos de mercado:</strong> o que uma carreira longa enxerga que a experiência jovem ainda não vê</li>
+        <li><strong>Parceria jurídica:</strong> por que ter advocacia integrada muda a segurança de cada decisão</li>
+        <li><strong>Contador vs. consultor estratégico:</strong> papéis distintos, resultados distintos</li>
+        <li><strong>Florianópolis como polo:</strong> mercado empresarial que exige assessoria de nível</li>
+        <li><strong>O sócio na mesa:</strong> como a consultoria participa de decisões — não só de execuções</li>
+      </ul><div class="linha-fmts"><div class="fmt">Post único</div><div class="fmt">Texto + visual</div><div class="fmt">Toda quinzena</div></div></div>
+    </div>
+    <div class="linha-card l4">
+      <div class="linha-head"><div class="ln">04</div><div class="linha-head-text"><h3>Contexto &amp; Mercado</h3><p>Opinião e leitura de cenário. Posicionar a FR&amp;CA como quem entende o ambiente macro e o que isso significa para o empresário local.</p></div></div>
+      <div class="linha-body"><ul class="temas">
+        <li><strong>Reforma tributária:</strong> o que muda, o que ainda não muda e o que precisa ser acompanhado</li>
+        <li><strong>Mercado de M&amp;A:</strong> por que mais empresas estruturadas estão buscando valuation agora</li>
+        <li><strong>Captação de crédito:</strong> o que os bancos e fundos estão exigindo antes de aportar</li>
+        <li><strong>Fiscalização digital:</strong> como a Receita Federal cruza dados e o que isso exige das empresas</li>
+        <li><strong>Compliance e ESG:</strong> a pressão regulatória que chegou às empresas de médio porte</li>
+        <li><strong>Cenário sucessório:</strong> por que a próxima década vai colocar patrimônio em jogo no Brasil</li>
+      </ul><div class="linha-fmts"><div class="fmt">Post único</div><div class="fmt">Texto opinativo</div><div class="fmt">Toda quinzena</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GRADE DO PERFIL — REMOVIDA -->
+<div style="display:none"><div class="gp-wrap">
+    <!-- Left: text + legend -->
+    <div class="gp-info">
+      <div class="s-label">07 — Grade do Perfil</div>
+      <h2 class="s-title" style="font-size:clamp(24px,3vw,36px);">Como o perfil<br><em>aparece na prática</em></h2>
+      <p class="s-desc" style="font-size:14px;margin-bottom:32px;">Visualização do grid aplicando as 4 linhas editoriais na paleta FR&amp;CA. A alternância de fundos cria ritmo visual reconhecível ao rolar o perfil.</p>
+      <div class="gp-legend-title">Legenda de cores</div>
+      <div class="gp-legend">
+        <div class="gp-legend-item"><div class="gp-dot" style="background:#0E2455;"></div>Linha 1 — Inteligência Tributária</div>
+        <div class="gp-legend-item"><div class="gp-dot" style="background:#AD8200;"></div>Linha 2 — Patrimônio &amp; Proteção</div>
+        <div class="gp-legend-item"><div class="gp-dot" style="background:#E4E8F2;border:1px solid #A0A0A0;"></div>Linha 3 — Posicionamento Boutique</div>
+        <div class="gp-legend-item"><div class="gp-dot" style="background:#2A2A2A;"></div>Linha 4 — Contexto &amp; Mercado</div>
+      </div>
+    </div>
+
+    <!-- Right: Instagram mockup -->
+    <div class="ig-card">
+      <!-- Profile header -->
+      <div class="ig-header">
+        <div class="ig-prof-row">
+          <div class="ig-avatar">
+            <svg width="40" height="40" viewBox="0 0 200 200" fill="none">
+              <ellipse cx="100" cy="100" rx="84" ry="27" stroke="white" stroke-width="16" fill="none" opacity="0.45"/>
+              <ellipse cx="100" cy="100" rx="84" ry="27" stroke="white" stroke-width="16" fill="none" opacity="0.82" transform="rotate(-54 100 100)"/>
+              <ellipse cx="100" cy="100" rx="84" ry="27" stroke="white" stroke-width="16" fill="none" transform="rotate(54 100 100)"/>
+            </svg>
+          </div>
+          <div class="ig-prof-info">
+            <div class="ig-username">fernandesrinhel</div>
+            <div class="ig-stats">
+              <div class="ig-stat"><strong>—</strong><span>posts</span></div>
+              <div class="ig-stat"><strong>—</strong><span>seguidores</span></div>
+              <div class="ig-stat"><strong>—</strong><span>seguindo</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="ig-bio">
+          <div class="ig-bio-name">Fernandes, Rinhel &amp; Consultores Associados</div>
+          <div class="ig-bio-desc">Consultoria boutique. Inteligência tributária, financeira e patrimonial.<br>25 anos · Florianópolis, SC · Parceria jurídica integral.</div>
+          <div class="ig-bio-link">contato@femo.com.br</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="ig-tabs">
+        <div class="ig-tab active">▦&nbsp;Posts</div>
+        <div class="ig-tab">▷&nbsp;Reels</div>
+        <div class="ig-tab">⊙&nbsp;Marcações</div>
+      </div>
+
+      <!-- 3×3 Grid -->
+      <div class="ig-grid">
+
+        <!-- Post 1: Tributária 1 -->
+        <div class="ig-post ip1">
+          <div class="ip1-line"></div>
+          <div class="ip1-main">Inteligência<br>Tributária</div>
+          <div class="ip1-sub">Linha 01</div>
+          <div class="ip1-rings">
+            <svg width="26" height="26" viewBox="0 0 200 200" fill="none">
+              <ellipse cx="100" cy="100" rx="84" ry="27" stroke="white" stroke-width="20" fill="none" opacity="0.6"/>
+              <ellipse cx="100" cy="100" rx="84" ry="27" stroke="white" stroke-width="20" fill="none" transform="rotate(-54 100 100)"/>
+              <ellipse cx="100" cy="100" rx="84" ry="27" stroke="white" stroke-width="20" fill="none" transform="rotate(54 100 100)"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Post 2: Patrimônio 1 -->
+        <div class="ig-post ip2">
+          <div class="ip2-diamond"></div>
+          <div class="ip2-text">Patrimônio<br>&amp; Proteção</div>
+        </div>
+
+        <!-- Post 3: Institucional 1 -->
+        <div class="ig-post ip3">
+          <div class="ip3-num">25</div>
+          <div class="ip3-gold">anos de experiência</div>
+          <div class="ip3-gray">mercado tributário</div>
+        </div>
+
+        <!-- Post 4: Mercado 1 -->
+        <div class="ig-post ip4">
+          <div class="ip4-corner"></div>
+          <div class="ip4-text">
+            <span class="ip4-ctx">Contexto</span>
+            <span class="ip4-name">&amp; Mercado</span>
+          </div>
+        </div>
+
+        <!-- Post 5: Tributária 2 -->
+        <div class="ig-post ip5">
+          <div class="ip5-above">Planejamento</div>
+          <div class="ip5-rule"></div>
+          <div class="ip5-below">Tributário</div>
+        </div>
+
+        <!-- Post 6: Patrimônio 2 -->
+        <div class="ig-post ip6">
+          <div class="ip6-circle">
+            <span class="ip6-circle-text">Holding<br>Familiar</span>
+          </div>
+        </div>
+
+        <!-- Post 7: Institucional 2 -->
+        <div class="ig-post ip7">
+          <div class="ip7-wm">B</div>
+          <div class="ip7-center">
+            <span class="ip7-label">Consultoria</span>
+            <span class="ip7-name">Boutique</span>
+          </div>
+        </div>
+
+        <!-- Post 8: Mercado 2 -->
+        <div class="ig-post ip8">
+          <div class="ip8-diag"></div>
+          <div class="ip8-text">
+            <span class="ip8-light">Reforma</span>
+            <span class="ip8-bold">Tributária</span>
+          </div>
+        </div>
+
+        <!-- Post 9: Logo reveal -->
+        <div class="ig-post ip9">
+          <div class="ip9-inner">
+            <svg width="50" height="50" viewBox="0 0 200 200" fill="none">
+              <ellipse cx="100" cy="100" rx="84" ry="27" stroke="white" stroke-width="14" fill="none" opacity="0.45"/>
+              <ellipse cx="100" cy="100" rx="84" ry="27" stroke="white" stroke-width="14" fill="none" opacity="0.82" transform="rotate(-54 100 100)"/>
+              <ellipse cx="100" cy="100" rx="84" ry="27" stroke="white" stroke-width="14" fill="none" transform="rotate(54 100 100)"/>
+            </svg>
+            <span class="ip9-label">FR&amp;CA</span>
+          </div>
+        </div>
+
+      </div><!-- /ig-grid -->
+    </div><!-- /ig-card -->
+  </div></div>
+
+<!-- GOOGLE MEU NEGÓCIO -->
+<section id="gmn" class="dark">
+  <div class="s-label">07 — Google Meu Negócio</div>
+  <h2 class="s-title dark">SEO local: <em>ser encontrado<br>por quem já procura</em></h2>
+  <p class="s-desc">Enquanto o Instagram constrói marca, o GMN captura demanda ativa. Empresários buscando "consultoria tributária Florianópolis" precisam encontrar a FR&amp;CA com autoridade.</p>
+  <div class="gmn-layout">
+    <div class="kw-block">
+      <h3>Palavras-chave alvo</h3>
+      <div class="kw-list">
+        <div class="kw-item"><strong>consultoria tributária</strong> Florianópolis</div>
+        <div class="kw-item"><strong>planejamento tributário</strong> Florianópolis</div>
+        <div class="kw-item"><strong>holding familiar</strong> Florianópolis / SC</div>
+        <div class="kw-item"><strong>planejamento sucessório</strong> Florianópolis</div>
+        <div class="kw-item"><strong>recuperação créditos tributários</strong> SC</div>
+        <div class="kw-item"><strong>consultoria patrimonial</strong> Florianópolis</div>
+        <div class="kw-item"><strong>valuation empresa</strong> Florianópolis</div>
+        <div class="kw-item"><strong>gestão passivo fiscal</strong> SC</div>
+      </div>
+      <div class="kw-tip"><strong>Prioridade no perfil</strong><p>Descrição com KWs primárias · Categorias corretas · Perguntas &amp; respostas pré-populadas · Fotos do escritório · Incentivo ativo a avaliações de clientes</p></div>
+    </div>
+    <div class="gmn-posts-block">
+      <h3>Tipos de post — 1 por semana</h3>
+      <div class="gmn-post-grid">
+        <div class="gp-card"><div class="gp-type">Tipo A — Quinzena 1</div><h4>Serviço em Destaque</h4><ul class="gp-temas"><li>Planejamento tributário: o que é e quem atendemos</li><li>Holding patrimonial: estrutura e benefícios reais</li><li>Recuperação de créditos: como funciona na prática</li><li>Valuation: quando e por quê fazer</li><li>Gestão de passivos fiscais: saída legal e estruturada</li></ul></div>
+        <div class="gp-card"><div class="gp-type">Tipo B — Quinzena 1</div><h4>Dica Tributária Local</h4><ul class="gp-temas"><li>3 sinais de que sua empresa pode estar no regime errado</li><li>O que analisar antes de estruturar uma holding</li><li>Como identificar se há créditos tributários a recuperar</li><li>O que a Receita Federal cruza no SPED hoje</li><li>Prazos e obrigações que gestores desconhecem</li></ul></div>
+        <div class="gp-card"><div class="gp-type">Tipo C — Quinzena 2</div><h4>Atualização Tributária</h4><ul class="gp-temas"><li>Impacto da reforma tributária para empresas de SC</li><li>Mudanças no IRPJ e CSLL para 2026</li><li>Novas regras de parcelamento e regularização fiscal</li><li>REFIS: janelas e oportunidades de 2026</li><li>Fiscalização eletrônica: o que mudou na prática</li></ul></div>
+        <div class="gp-card"><div class="gp-type">Tipo D — Quinzena 2</div><h4>Credencial &amp; Diferencial</h4><ul class="gp-temas"><li>25 anos de atuação em mercado tributário</li><li>Consultoria boutique: o que significa na prática</li><li>Parceria com escritório de advocacia integrado</li><li>Atendimento presencial no Centro de Florianópolis</li><li>Abordagem multidisciplinar: Direito + Contabilidade + Economia</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDÁRIO -->
+<section id="calendario">
+  <div class="s-label">08 — Calendário Editorial</div>
+  <h2 class="s-title">Primeiros 30 dias:<br><em>temas e canais</em></h2>
+  <p class="s-desc">Visão prática do mês 1. Os temas são os briefings — a copy de cada peça é desenvolvida em etapa posterior com aprovação do cliente antes de publicar.</p>
+  <div class="cal-wrap">
+    <div class="cal-head"><h3>Mês 1 — Lançamento &amp; Posicionamento Base</h3><span>8 posts Instagram · 4 posts GMN</span></div>
+    <table class="cal-table">
+      <thead><tr><th>Semana</th><th>Canal</th><th>Linha / Tipo</th><th>Tema</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="3">Semana 1</td><td><span class="c-badge c-ig">Instagram</span><div class="c-note">Terça</div></td><td>Linha 1 — Tributária</td><td><strong>Regimes tributários:</strong> como identificar o mais eficiente para o momento da sua empresa</td></tr>
+        <tr><td><span class="c-badge c-ig">Instagram</span><div class="c-note">Quinta</div></td><td>Linha 2 — Patrimônio</td><td><strong>Holding familiar:</strong> a estrutura que protege décadas de trabalho e viabiliza a continuidade</td></tr>
+        <tr><td><span class="c-badge c-gmn">Google</span><div class="c-note">Quarta</div></td><td>Tipo A — Serviço</td><td><strong>Planejamento tributário em Florianópolis:</strong> o que fazemos e para quem atendemos</td></tr>
+        <tr><td rowspan="3">Semana 2</td><td><span class="c-badge c-ig">Instagram</span><div class="c-note">Terça</div></td><td>Linha 3 — Institucional</td><td><strong>Consultoria boutique:</strong> o que muda na relação com o cliente quando o atendimento é estratégico</td></tr>
+        <tr><td><span class="c-badge c-ig">Instagram</span><div class="c-note">Quinta</div></td><td>Linha 4 — Mercado</td><td><strong>Reforma tributária:</strong> o que muda para empresários de SC e o que exige atenção agora</td></tr>
+        <tr><td><span class="c-badge c-gmn">Google</span><div class="c-note">Quarta</div></td><td>Tipo B — Dica</td><td><strong>3 sinais de que sua empresa pode estar no regime tributário errado</strong> — com KW local</td></tr>
+        <tr><td rowspan="3">Semana 3</td><td><span class="c-badge c-ig">Instagram</span><div class="c-note">Terça</div></td><td>Linha 1 — Tributária</td><td><strong>Recuperação de créditos tributários:</strong> o que a empresa pagou a mais e pode reaver com respaldo legal</td></tr>
+        <tr><td><span class="c-badge c-ig">Instagram</span><div class="c-note">Quinta</div></td><td>Linha 2 — Patrimônio</td><td><strong>Inventário e ITCMD:</strong> o que está em jogo quando a sucessão não é planejada a tempo</td></tr>
+        <tr><td><span class="c-badge c-gmn">Google</span><div class="c-note">Quarta</div></td><td>Tipo C — Atualização</td><td><strong>O que muda na tributação em 2026:</strong> pontos de atenção para empresas de médio e grande porte</td></tr>
+        <tr><td rowspan="3">Semana 4</td><td><span class="c-badge c-ig">Instagram</span><div class="c-note">Terça</div></td><td>Linha 3 — Institucional</td><td><strong>25 anos de mercado tributário:</strong> o que uma carreira longa enxerga que outros ainda não veem</td></tr>
+        <tr><td><span class="c-badge c-ig">Instagram</span><div class="c-note">Quinta</div></td><td>Linha 4 — Mercado</td><td><strong>Valuation e M&amp;A:</strong> por que empresas estruturadas estão avaliando o próprio negócio antes de precisar</td></tr>
+        <tr><td><span class="c-badge c-gmn">Google</span><div class="c-note">Quarta</div></td><td>Tipo D — Credencial</td><td><strong>FR&amp;CA em Florianópolis:</strong> boutique, 25 anos, respaldo jurídico integral e sede no Centro Carl Hoepcke</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- MÉTRICAS -->
+<section id="metricas">
+  <div class="s-label">09 — O que medir</div>
+  <h2 class="s-title">Métricas dos<br><em>primeiros 90 dias</em></h2>
+  <p class="s-desc">O objetivo é posicionamento — não viralização. As métricas refletem a qualidade das conexões geradas, não o volume de curtidas.</p>
+  <div class="met-grid">
+    <div class="met-card"><div class="met-canal">Instagram</div><span class="met-n">+300</span><h4>Alcance por post</h4><p>Contas únicas alcançadas por publicação. Base para crescimento mensal progressivo.</p></div>
+    <div class="met-card"><div class="met-canal">Instagram</div><span class="met-n">&gt;3%</span><h4>Taxa de salvos</h4><p>Indicador de conteúdo útil e de referência — mais importante que curtidas para B2B.</p></div>
+    <div class="met-card"><div class="met-canal">Instagram</div><span class="met-n">3–5</span><h4>DMs qualificados/mês</h4><p>Contatos espontâneos vindos do conteúdo — proxy direto de geração de interesse.</p></div>
+    <div class="met-card"><div class="met-canal">Google Meu Negócio</div><span class="met-n">+50%</span><h4>Buscas pelo perfil</h4><p>Crescimento em visualizações do perfil GMN nos primeiros 90 dias após ativação.</p></div>
+    <div class="met-card"><div class="met-canal">Google Meu Negócio</div><span class="met-n">+10</span><h4>Cliques em "Ligar"/mês</h4><p>Ação direta no GMN. Sinal claro de intenção de contato comercial real.</p></div>
+    <div class="met-card"><div class="met-canal">Google Meu Negócio</div><span class="met-n">5+</span><h4>Avaliações Google</h4><p>Meta de avaliações de clientes nos primeiros 90 dias. Impacto direto em SEO local.</p></div>
+  </div>
+  <div class="met-note"><p><strong>O que não medir nos primeiros 90 dias:</strong> número de seguidores isolado, curtidas sem contexto, alcance viral. Posicionamento de consultoria B2B premium não se mede por essas métricas — mede-se pela qualidade e profundidade das conversas que o conteúdo gera.</p></div>
+</section>
+
+<!-- PRÓXIMOS PASSOS -->
+<section id="proximos" class="dark">
+  <div class="s-label">10 — Próximos Passos</div>
+  <h2 class="s-title dark">Do planejamento à<br><em>primeira publicação</em></h2>
+  <p class="s-desc">Roteiro claro para ativação. Cada etapa tem um entregável específico e é executada em sequência após aprovação desta estratégia.</p>
+  <div class="passos">
+    <div class="passo"><div class="p-num">01</div><div class="p-body"><h4>Aprovação da Estratégia</h4><p>Alinhamento com os sócios sobre posicionamento, arquétipo, tom de voz, linhas editoriais e canais. Ajustes de direcionamento antes da produção.</p><div class="p-prazo">Semana 1</div></div></div>
+    <div class="passo"><div class="p-num">02</div><div class="p-body"><h4>Identidade Visual Digital</h4><p>Grid Instagram, templates de carrossel, paleta de aplicação digital e peças-padrão para o GMN — integralmente baseados no Manual de Identidade Visual FR&amp;CA 2026.</p><div class="p-prazo">Semana 1–2</div></div></div>
+    <div class="passo"><div class="p-num">03</div><div class="p-body"><h4>Otimização do Google Meu Negócio</h4><p>Revisão completa: descrição com palavras-chave, categorias corretas, horário, fotos do escritório, perguntas &amp; respostas pré-populadas e link de avaliação ativado.</p><div class="p-prazo">Semana 2</div></div></div>
+    <div class="passo"><div class="p-num">04</div><div class="p-body"><h4>Produção do Mês 1</h4><p>Copy + design das 8 peças Instagram e 4 posts GMN. Entrega para aprovação do cliente antes da publicação — nada vai ao ar sem OK do cliente.</p><div class="p-prazo">Semana 2–3</div></div></div>
+    <div class="passo"><div class="p-num">05</div><div class="p-body"><h4>Go-Live e Monitoramento</h4><p>Publicação com agendamento do mês completo. Setup de painel de métricas e entrega de relatório mensal com análise e sugestões para o mês seguinte.</p><div class="p-prazo">Semana 4</div></div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="f-brand">Fernandes, Rinhel <span>&amp; Consultores Associados</span></div>
+    <div class="f-sub">Estratégia Digital 2026 · Confidencial</div>
+  </div>
+  <div class="f-right">
+    <p>Desenvolvido por <strong>//FEMO</strong></p>
+    <p>contato@femo.com.br</p>
+    <p style="margin-top:6px;font-size:11px;">Florianópolis, SC · Maio 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
